@@ -12,9 +12,13 @@ news, chats and US bills. Everything runs on a free Google Colab T4 GPU.
 
 ## Research questions
 
-1. How far do classical copying (extractive) methods get, and when do models that write their own sentences (abstractive) pay off?
-2. Does reading the whole text matter for long documents?
-3. Can a general-purpose LLM, with no training, compete with small models trained on the task?
+1. **What can you train and test on a single free 16 GB T4 GPU?** How far does each generation of
+   summarization methods get within that limit, and what does it cost in memory and time?
+2. **When is it enough to copy sentences, and when does a model need to write its own summary?**
+   Extractive methods pick the most important sentences from the text; abstractive models write new
+   sentences. On which kinds of text does writing pay off?
+3. **Does reading the whole text matter for long documents?**
+4. **Can a general-purpose LLM, used without any training, compete with small models trained on the task?**
 
 ## Key findings
 
@@ -45,23 +49,6 @@ ROUGE-1 / BERTScore (rescaled) on 500 random test texts per dataset. The oracle 
 All 20 systems, all metrics, significance tests and every individual summary are in the interactive report.
 
 ![ROUGE-1 by text length](assets/rouge1_by_length.png)
-
-## What was compared
-
-| Group | Methods |
-|---|---|
-| Baselines | Lead-k, Random-k, extractive oracle (upper bound) |
-| Statistical (1958–2009) | Luhn, TF-IDF, LSA, SumBasic, KL-Sum |
-| Graph-based (2004) | LexRank, TextRank (library and our own NumPy version), TextRank + MMR |
-| Neural extractive (2019) | Sentence-BERT centroid, supervised BERTSum-style extractor |
-| Fine-tuned transformers | BART-large-CNN (ready-made), BART-base and LED-base (fine-tuned by us on identical data) |
-| LLMs | Qwen2.5-3B (fp16) and Qwen2.5-7B (4-bit), zero-shot and 2-shot |
-
-**Datasets:** CNN/DailyMail (news), SAMSum (chats), BillSum (US Congressional bills), each with 500 random test texts used at full length.
-**Metrics:** ROUGE-1/2/L, BERTScore, NLI-based factual consistency (SummaC-style), novel n-grams, an LLM judge (SummEval criteria) and paired bootstrap significance tests.
-**Fairness:** every method reads every text in full; only BART stops at 1,024 tokens, and is kept to measure what cutting costs.
-
-## Repository
 
 ```
 ├── streamlit_app.py        # the interactive report (entry point)
@@ -114,7 +101,7 @@ non-commercial research and educational purposes. The code is released under the
 
 ```bibtex
 @misc{luhn2llms2026,
-  author = {Your Name},
+  author = {Hossein Salahshoor Gavalan},
   title  = {From Luhn to LLMs: Text Summarization from 1958 to LLMs on a Single 16 GB GPU},
   year   = {2026},
   note   = {Course project, Natural Language Processing},
