@@ -14,9 +14,11 @@ SAMSum chats were skipped.
 stats = data.table("dataset_statistics.csv")
 txt = data.texts()
 
-show = stats.rename(columns={"dataset": "Dataset", "train / val / test size": "Train / validation / test",
-                             "avg text words": "Average text (words)", "longest text words": "Longest text (words)",
-                             "avg summary words": "Average summary (words)"}).drop(columns=["texts"])
+show = stats.drop(columns=["texts", "compression", "novel unigrams %", "novel bigrams %",
+                           "novel trigrams %"]).rename(columns={
+    "dataset": "Dataset", "train / val / test size": "Train / validation / test",
+    "avg text words": "Average text (words)", "longest text words": "Longest text (words)",
+    "avg summary words": "Average summary (words)"})
 show["Dataset"] = show["Dataset"].map(lambda d: DATASETS[d]["name"])
 st.dataframe(show.round(1), hide_index=True)
 st.caption("BillSum has no validation split, so 1,000 training bills were set aside for validation. "
