@@ -6,7 +6,7 @@
 instruction-tuned LLMs, evaluated on the same 1,500 test texts from three very different domains:
 news, chats and US bills. Everything runs on a free Google Colab T4 GPU.
 
-**Interactive report:** *add your Streamlit link here after deploying*
+**Interactive report:** *https://from-luhn-to-llms-ikfqvyumgwzbu8fvvm8gmc.streamlit.app/*
 · **Notebooks:** [`notebooks/`](notebooks/)
 
 ![Best method of each group](assets/best_of_each_group.png)
