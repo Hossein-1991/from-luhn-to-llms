@@ -1,0 +1,17 @@
+dataset,methods,reading limit,longest text,texts cut,notebook
+cnn_dailymail,"Copying methods (baselines, statistical, graph-based)",none,"1,833 words",0 of 500,notebook1
+cnn_dailymail,SBERT centroid and supervised extractor,254 tokens per piece; long sentences split,"1,833 words",0 of 500,notebook1
+samsum,"Copying methods (baselines, statistical, graph-based)",none,516 words,0 of 500,notebook1
+samsum,SBERT centroid and supervised extractor,254 tokens per piece; long sentences split,516 words,0 of 500,notebook1
+billsum,"Copying methods (baselines, statistical, graph-based)",none,"2,807 words",0 of 500,notebook1
+billsum,SBERT centroid and supervised extractor,254 tokens per piece; long sentences split,"2,807 words",0 of 500,notebook1
+cnn_dailymail,LED-base (trained by us),"16,384 tokens","2,332 tokens",0 of 500,notebook2
+cnn_dailymail,BART-base and BART-large-CNN,"1,024 tokens","2,332 tokens",154 of 500,notebook2
+samsum,LED-base (trained by us),"16,384 tokens",738 tokens,0 of 500,notebook2
+samsum,BART-base and BART-large-CNN,"1,024 tokens",738 tokens,0 of 500,notebook2
+billsum,LED-base (trained by us),"16,384 tokens","4,267 tokens",0 of 500,notebook2
+billsum,BART-base and BART-large-CNN,"1,024 tokens","4,267 tokens",433 of 500,notebook2
+cnn_dailymail,Qwen2.5 3B and 7B (zero-shot),"32,768 tokens","2,357 tokens",0 of 500,notebook3
+samsum,Qwen2.5 3B and 7B (zero-shot),"32,768 tokens",700 tokens,0 of 500,notebook3
+samsum,Qwen2.5 3B and 7B (2-shot),"32,768 tokens",700 tokens,0 of 500,notebook3
+billsum,Qwen2.5 3B and 7B (zero-shot),"32,768 tokens","4,861 tokens",0 of 500,notebook3

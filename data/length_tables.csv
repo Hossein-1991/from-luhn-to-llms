@@ -1,0 +1,49 @@
+dataset,group,length_tokens,texts,pct_bart_reads,method,rouge1
+cnn_dailymail,0,166–520,125,100.0,Lead-k,42.7
+cnn_dailymail,0,166–520,125,100.0,Supervised extractive (BERTSum-style),42.0
+cnn_dailymail,0,166–520,125,100.0,"BART-large-CNN, ready-made",46.1
+cnn_dailymail,0,166–520,125,100.0,"BART-base, trained by us",44.0
+cnn_dailymail,0,166–520,125,100.0,"LED-base, trained by us",43.4
+cnn_dailymail,0,166–520,125,100.0,Qwen2.5-7B zero-shot,37.9
+cnn_dailymail,1,521–769,125,100.0,Lead-k,41.3
+cnn_dailymail,1,521–769,125,100.0,Supervised extractive (BERTSum-style),42.0
+cnn_dailymail,1,521–769,125,100.0,"BART-large-CNN, ready-made",45.1
+cnn_dailymail,1,521–769,125,100.0,"BART-base, trained by us",42.3
+cnn_dailymail,1,521–769,125,100.0,"LED-base, trained by us",43.2
+cnn_dailymail,1,521–769,125,100.0,Qwen2.5-7B zero-shot,38.1
+cnn_dailymail,2,"770–1,147",125,98.7,Lead-k,39.6
+cnn_dailymail,2,"770–1,147",125,98.7,Supervised extractive (BERTSum-style),39.0
+cnn_dailymail,2,"770–1,147",125,98.7,"BART-large-CNN, ready-made",41.5
+cnn_dailymail,2,"770–1,147",125,98.7,"BART-base, trained by us",38.7
+cnn_dailymail,2,"770–1,147",125,98.7,"LED-base, trained by us",38.3
+cnn_dailymail,2,"770–1,147",125,98.7,Qwen2.5-7B zero-shot,36.2
+cnn_dailymail,3,"1,148–2,332",125,70.4,Lead-k,37.5
+cnn_dailymail,3,"1,148–2,332",125,70.4,Supervised extractive (BERTSum-style),37.7
+cnn_dailymail,3,"1,148–2,332",125,70.4,"BART-large-CNN, ready-made",42.4
+cnn_dailymail,3,"1,148–2,332",125,70.4,"BART-base, trained by us",38.8
+cnn_dailymail,3,"1,148–2,332",125,70.4,"LED-base, trained by us",36.6
+cnn_dailymail,3,"1,148–2,332",125,70.4,Qwen2.5-7B zero-shot,36.0
+billsum,0,"620–1,168",125,96.8,Lead-k,43.0
+billsum,0,"620–1,168",125,96.8,Supervised extractive (BERTSum-style),46.1
+billsum,0,"620–1,168",125,96.8,"BART-large-CNN, ready-made",44.6
+billsum,0,"620–1,168",125,96.8,"BART-base, trained by us",51.6
+billsum,0,"620–1,168",125,96.8,"LED-base, trained by us",51.8
+billsum,0,"620–1,168",125,96.8,Qwen2.5-7B zero-shot,45.8
+billsum,1,"1,169–1,624",125,75.1,Lead-k,37.6
+billsum,1,"1,169–1,624",125,75.1,Supervised extractive (BERTSum-style),45.3
+billsum,1,"1,169–1,624",125,75.1,"BART-large-CNN, ready-made",42.7
+billsum,1,"1,169–1,624",125,75.1,"BART-base, trained by us",49.4
+billsum,1,"1,169–1,624",125,75.1,"LED-base, trained by us",50.0
+billsum,1,"1,169–1,624",125,75.1,Qwen2.5-7B zero-shot,43.9
+billsum,2,"1,625–2,196",125,54.9,Lead-k,38.2
+billsum,2,"1,625–2,196",125,54.9,Supervised extractive (BERTSum-style),45.1
+billsum,2,"1,625–2,196",125,54.9,"BART-large-CNN, ready-made",40.6
+billsum,2,"1,625–2,196",125,54.9,"BART-base, trained by us",45.9
+billsum,2,"1,625–2,196",125,54.9,"LED-base, trained by us",48.0
+billsum,2,"1,625–2,196",125,54.9,Qwen2.5-7B zero-shot,42.3
+billsum,3,"2,197–4,267",125,37.9,Lead-k,31.7
+billsum,3,"2,197–4,267",125,37.9,Supervised extractive (BERTSum-style),43.5
+billsum,3,"2,197–4,267",125,37.9,"BART-large-CNN, ready-made",36.8
+billsum,3,"2,197–4,267",125,37.9,"BART-base, trained by us",41.4
+billsum,3,"2,197–4,267",125,37.9,"LED-base, trained by us",43.7
+billsum,3,"2,197–4,267",125,37.9,Qwen2.5-7B zero-shot,38.6

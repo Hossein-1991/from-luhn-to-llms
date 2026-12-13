@@ -1,0 +1,4 @@
+dataset,texts,train / val / test size,avg text words,longest text words,avg summary words,compression,novel unigrams %,novel bigrams %,novel trigrams %
+cnn_dailymail,500,"287,113 / 13,368 / 11,490",697.8,1844,54.2,12.9,12.0,50.9,71.0
+samsum,500,"14,731 / 818 / 819",98.9,546,20.4,4.9,32.2,77.5,89.8
+billsum,500,"17,949 / 1,000 / 3,269",1331.1,2923,172.7,7.7,10.2,37.5,54.0

@@ -1,0 +1,421 @@
+dataset,method,doc,coherence,consistency,fluency,relevance
+cnn_dailymail,Lead-k,0,4,5,5,4
+cnn_dailymail,Lead-k,1,4,4,5,3
+cnn_dailymail,Lead-k,2,4,5,5,3
+cnn_dailymail,Lead-k,3,4,5,5,3
+cnn_dailymail,Lead-k,4,4,5,5,4
+cnn_dailymail,Lead-k,5,4,5,5,3
+cnn_dailymail,Lead-k,6,4,5,5,4
+cnn_dailymail,Lead-k,7,4,5,5,3
+cnn_dailymail,Lead-k,8,4,5,5,3
+cnn_dailymail,Lead-k,9,4,5,5,3
+cnn_dailymail,Lead-k,10,4,5,5,3
+cnn_dailymail,Lead-k,11,4,5,5,3
+cnn_dailymail,Lead-k,12,4,5,5,4
+cnn_dailymail,Lead-k,13,4,5,5,3
+cnn_dailymail,Lead-k,14,4,5,5,3
+cnn_dailymail,Lead-k,15,4,5,5,3
+cnn_dailymail,Lead-k,16,4,4,5,3
+cnn_dailymail,Lead-k,17,4,5,5,4
+cnn_dailymail,Lead-k,18,4,5,5,3
+cnn_dailymail,Lead-k,19,4,5,5,3
+cnn_dailymail,Lead-k,20,4,5,5,3
+cnn_dailymail,Lead-k,21,4,5,5,3
+cnn_dailymail,Lead-k,22,4,5,5,4
+cnn_dailymail,Lead-k,23,4,5,5,3
+cnn_dailymail,Lead-k,24,4,5,5,4
+cnn_dailymail,Lead-k,25,4,5,5,3
+cnn_dailymail,Lead-k,26,4,5,5,3
+cnn_dailymail,Lead-k,27,4,4,5,3
+cnn_dailymail,Lead-k,28,4,5,5,3
+cnn_dailymail,Lead-k,29,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,0,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,1,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,2,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,3,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,4,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,5,4,5,5,4
+cnn_dailymail,Qwen2.5-3B zero-shot,6,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,7,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,8,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,9,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,10,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,11,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,12,4,5,5,4
+cnn_dailymail,Qwen2.5-3B zero-shot,13,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,14,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,15,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,16,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,17,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,18,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,19,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,20,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,21,4,5,5,4
+cnn_dailymail,Qwen2.5-3B zero-shot,22,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,23,4,4,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,24,4,3,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,25,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,26,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,27,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,28,4,5,5,3
+cnn_dailymail,Qwen2.5-3B zero-shot,29,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,0,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,1,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,2,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,3,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,4,4,4,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,5,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,6,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,7,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,8,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,9,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,10,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,11,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,12,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,13,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,14,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,15,4,4,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,16,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,17,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,18,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,19,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,20,4,4,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,21,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,22,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,23,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,24,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,25,4,4,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,26,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,27,4,5,5,4
+cnn_dailymail,Qwen2.5-7B zero-shot,28,4,5,5,3
+cnn_dailymail,Qwen2.5-7B zero-shot,29,4,5,5,3
+cnn_dailymail,Reference (human),0,4,5,5,3
+cnn_dailymail,Reference (human),1,3,4,5,2
+cnn_dailymail,Reference (human),2,4,4,5,3
+cnn_dailymail,Reference (human),3,4,3,5,3
+cnn_dailymail,Reference (human),4,4,4,5,3
+cnn_dailymail,Reference (human),5,4,5,5,3
+cnn_dailymail,Reference (human),6,4,5,5,3
+cnn_dailymail,Reference (human),7,4,4,5,3
+cnn_dailymail,Reference (human),8,4,5,5,3
+cnn_dailymail,Reference (human),9,3,4,5,2
+cnn_dailymail,Reference (human),10,4,5,5,3
+cnn_dailymail,Reference (human),11,4,5,5,3
+cnn_dailymail,Reference (human),12,4,5,5,4
+cnn_dailymail,Reference (human),13,3,4,5,2
+cnn_dailymail,Reference (human),14,4,3,5,3
+cnn_dailymail,Reference (human),15,4,4,5,3
+cnn_dailymail,Reference (human),16,4,5,5,3
+cnn_dailymail,Reference (human),17,4,5,5,3
+cnn_dailymail,Reference (human),18,4,5,5,3
+cnn_dailymail,Reference (human),19,4,5,5,3
+cnn_dailymail,Reference (human),20,4,4,5,3
+cnn_dailymail,Reference (human),21,3,4,5,2
+cnn_dailymail,Reference (human),22,4,5,5,3
+cnn_dailymail,Reference (human),23,4,3,5,3
+cnn_dailymail,Reference (human),24,4,5,5,3
+cnn_dailymail,Reference (human),25,3,2,4,2
+cnn_dailymail,Reference (human),26,4,5,5,3
+cnn_dailymail,Reference (human),27,4,4,5,3
+cnn_dailymail,Reference (human),28,4,4,5,3
+cnn_dailymail,Reference (human),29,3,4,5,2
+samsum,Lead-k,0,3,5,5,2
+samsum,Lead-k,1,3,5,5,2
+samsum,Lead-k,2,5,5,5,4
+samsum,Lead-k,3,4,5,5,3
+samsum,Lead-k,4,4,5,5,3
+samsum,Lead-k,5,3,2,4,2
+samsum,Lead-k,6,3,4,5,2
+samsum,Lead-k,7,4,5,5,3
+samsum,Lead-k,8,4,5,5,3
+samsum,Lead-k,9,5,5,5,4
+samsum,Lead-k,10,4,5,5,3
+samsum,Lead-k,11,3,5,5,2
+samsum,Lead-k,12,3,5,5,2
+samsum,Lead-k,13,4,5,5,3
+samsum,Lead-k,14,4,5,5,3
+samsum,Lead-k,15,3,5,4,2
+samsum,Lead-k,16,4,5,5,3
+samsum,Lead-k,17,4,5,5,3
+samsum,Lead-k,18,4,5,5,3
+samsum,Lead-k,19,4,5,5,3
+samsum,Lead-k,20,3,4,5,2
+samsum,Lead-k,21,3,5,5,2
+samsum,Lead-k,22,4,5,5,3
+samsum,Lead-k,23,2,4,5,3
+samsum,Lead-k,24,4,5,5,3
+samsum,Lead-k,25,4,5,5,3
+samsum,Lead-k,26,4,5,5,3
+samsum,Lead-k,27,4,5,5,3
+samsum,Lead-k,28,3,4,5,2
+samsum,Lead-k,29,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,0,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,1,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,2,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,3,4,5,5,4
+samsum,Qwen2.5-3B zero-shot,4,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,5,3,4,5,2
+samsum,Qwen2.5-3B zero-shot,6,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,7,4,5,5,4
+samsum,Qwen2.5-3B zero-shot,8,4,4,5,3
+samsum,Qwen2.5-3B zero-shot,9,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,10,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,11,4,5,5,4
+samsum,Qwen2.5-3B zero-shot,12,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,13,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,14,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,15,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,16,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,17,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,18,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,19,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,20,3,2,4,2
+samsum,Qwen2.5-3B zero-shot,21,4,5,5,4
+samsum,Qwen2.5-3B zero-shot,22,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,23,3,4,4,3
+samsum,Qwen2.5-3B zero-shot,24,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,25,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,26,3,2,4,3
+samsum,Qwen2.5-3B zero-shot,27,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,28,4,5,5,3
+samsum,Qwen2.5-3B zero-shot,29,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,0,3,5,5,2
+samsum,Qwen2.5-3B 2-shot,1,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,2,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,3,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,4,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,5,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,6,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,7,4,5,5,4
+samsum,Qwen2.5-3B 2-shot,8,3,4,5,2
+samsum,Qwen2.5-3B 2-shot,9,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,10,5,5,5,4
+samsum,Qwen2.5-3B 2-shot,11,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,12,4,5,5,4
+samsum,Qwen2.5-3B 2-shot,13,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,14,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,15,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,16,4,5,5,4
+samsum,Qwen2.5-3B 2-shot,17,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,18,3,2,4,2
+samsum,Qwen2.5-3B 2-shot,19,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,20,3,4,4,2
+samsum,Qwen2.5-3B 2-shot,21,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,22,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,23,3,4,4,3
+samsum,Qwen2.5-3B 2-shot,24,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,25,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,26,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,27,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,28,4,5,5,3
+samsum,Qwen2.5-3B 2-shot,29,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,0,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,1,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,2,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,3,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,4,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,5,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,6,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,7,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,8,3,2,4,3
+samsum,Qwen2.5-7B zero-shot,9,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,10,5,5,5,4
+samsum,Qwen2.5-7B zero-shot,11,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,12,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,13,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,14,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,15,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,16,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,17,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,18,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,19,4,4,5,3
+samsum,Qwen2.5-7B zero-shot,20,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,21,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,22,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,23,3,4,4,2
+samsum,Qwen2.5-7B zero-shot,24,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,25,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,26,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,27,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,28,4,5,5,3
+samsum,Qwen2.5-7B zero-shot,29,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,0,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,1,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,2,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,3,4,5,5,4
+samsum,Qwen2.5-7B 2-shot,4,4,4,5,3
+samsum,Qwen2.5-7B 2-shot,5,3,4,5,2
+samsum,Qwen2.5-7B 2-shot,6,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,7,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,8,3,2,4,3
+samsum,Qwen2.5-7B 2-shot,9,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,10,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,11,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,12,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,13,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,14,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,15,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,16,4,5,5,4
+samsum,Qwen2.5-7B 2-shot,17,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,18,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,19,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,20,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,21,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,22,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,23,3,4,4,3
+samsum,Qwen2.5-7B 2-shot,24,5,5,5,4
+samsum,Qwen2.5-7B 2-shot,25,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,26,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,27,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,28,4,5,5,3
+samsum,Qwen2.5-7B 2-shot,29,4,5,5,4
+samsum,Reference (human),0,3,2,4,3
+samsum,Reference (human),1,4,5,5,3
+samsum,Reference (human),2,4,3,5,3
+samsum,Reference (human),3,4,4,5,3
+samsum,Reference (human),4,3,4,5,2
+samsum,Reference (human),5,3,2,4,3
+samsum,Reference (human),6,4,5,5,3
+samsum,Reference (human),7,4,5,5,3
+samsum,Reference (human),8,3,2,4,3
+samsum,Reference (human),9,4,5,5,3
+samsum,Reference (human),10,4,5,5,3
+samsum,Reference (human),11,4,5,5,3
+samsum,Reference (human),12,4,5,5,3
+samsum,Reference (human),13,4,5,5,3
+samsum,Reference (human),14,3,4,5,2
+samsum,Reference (human),15,4,4,5,3
+samsum,Reference (human),16,3,5,5,2
+samsum,Reference (human),17,3,2,4,3
+samsum,Reference (human),18,4,5,5,3
+samsum,Reference (human),19,4,5,5,3
+samsum,Reference (human),20,4,5,5,3
+samsum,Reference (human),21,4,5,5,3
+samsum,Reference (human),22,4,5,5,4
+samsum,Reference (human),23,3,2,4,2
+samsum,Reference (human),24,4,5,5,3
+samsum,Reference (human),25,4,5,5,3
+samsum,Reference (human),26,4,5,5,3
+samsum,Reference (human),27,4,5,5,3
+samsum,Reference (human),28,3,2,4,2
+samsum,Reference (human),29,4,5,5,3
+billsum,Lead-k,0,4,5,5,3
+billsum,Lead-k,1,4,5,5,3
+billsum,Lead-k,2,4,5,5,3
+billsum,Lead-k,3,4,5,5,3
+billsum,Lead-k,4,3,5,5,2
+billsum,Lead-k,5,4,5,5,3
+billsum,Lead-k,6,4,5,5,3
+billsum,Lead-k,7,4,5,5,3
+billsum,Lead-k,8,4,5,5,3
+billsum,Lead-k,9,3,5,5,2
+billsum,Lead-k,10,4,5,5,3
+billsum,Lead-k,11,4,5,5,3
+billsum,Lead-k,12,4,5,5,3
+billsum,Lead-k,13,3,4,4,2
+billsum,Lead-k,14,3,4,5,2
+billsum,Lead-k,15,4,5,5,4
+billsum,Lead-k,16,4,5,5,3
+billsum,Lead-k,17,4,5,5,3
+billsum,Lead-k,18,4,5,5,3
+billsum,Lead-k,19,4,5,5,4
+billsum,Lead-k,20,4,5,5,3
+billsum,Lead-k,21,3,4,5,2
+billsum,Lead-k,22,4,5,5,3
+billsum,Lead-k,23,3,4,5,2
+billsum,Lead-k,24,4,5,5,3
+billsum,Lead-k,25,4,5,5,3
+billsum,Lead-k,26,4,5,5,3
+billsum,Lead-k,27,3,4,5,2
+billsum,Lead-k,28,4,5,5,3
+billsum,Lead-k,29,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,0,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,1,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,2,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,3,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,4,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,5,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,6,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,7,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,8,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,9,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,10,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,11,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,12,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,13,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,14,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,15,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,16,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,17,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,18,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,19,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,20,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,21,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,22,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,23,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,24,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,25,4,5,5,4
+billsum,Qwen2.5-3B zero-shot,26,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,27,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,28,4,5,5,3
+billsum,Qwen2.5-3B zero-shot,29,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,0,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,1,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,2,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,3,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,4,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,5,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,6,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,7,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,8,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,9,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,10,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,11,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,12,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,13,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,14,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,15,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,16,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,17,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,18,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,19,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,20,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,21,3,4,5,2
+billsum,Qwen2.5-7B zero-shot,22,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,23,4,5,5,4
+billsum,Qwen2.5-7B zero-shot,24,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,25,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,26,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,27,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,28,4,5,5,3
+billsum,Qwen2.5-7B zero-shot,29,4,5,5,4
+billsum,Reference (human),0,4,5,5,3
+billsum,Reference (human),1,4,5,5,3
+billsum,Reference (human),2,4,5,5,3
+billsum,Reference (human),3,4,5,5,4
+billsum,Reference (human),4,3,2,4,2
+billsum,Reference (human),5,4,5,5,4
+billsum,Reference (human),6,4,5,5,3
+billsum,Reference (human),7,4,5,5,4
+billsum,Reference (human),8,4,5,5,4
+billsum,Reference (human),9,4,5,5,3
+billsum,Reference (human),10,4,5,5,4
+billsum,Reference (human),11,4,5,5,4
+billsum,Reference (human),12,4,5,5,4
+billsum,Reference (human),13,4,5,5,4
+billsum,Reference (human),14,4,5,5,4
+billsum,Reference (human),15,4,5,5,4
+billsum,Reference (human),16,4,5,5,3
+billsum,Reference (human),17,4,5,5,3
+billsum,Reference (human),18,4,5,5,3
+billsum,Reference (human),19,4,5,5,3
+billsum,Reference (human),20,4,5,5,3
+billsum,Reference (human),21,4,5,5,3
+billsum,Reference (human),22,4,5,5,4
+billsum,Reference (human),23,4,5,5,4
+billsum,Reference (human),24,4,5,5,3
+billsum,Reference (human),25,4,5,5,3
+billsum,Reference (human),26,3,4,5,2
+billsum,Reference (human),27,3,4,5,2
+billsum,Reference (human),28,4,5,5,3
+billsum,Reference (human),29,4,5,5,3
