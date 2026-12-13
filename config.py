@@ -3,16 +3,15 @@
 Edit the values below before publishing. Leave a value empty ("") to hide it.
 """
 
-AUTHOR = "Your Name"
-ROLE = "M.Sc. student"                         # e.g. "M.Sc. student in Computer Science"
-AFFILIATION = "Your University"
+AUTHOR = "Hossein Salahshoor Gavalan"
+ROLE = "M.Sc. student in Data Science"                         
+AFFILIATION = "University of Luxembourg"
 PROJECT_CONTEXT = "Course project, Natural Language Processing"
 YEAR = 2026
 
-EMAIL = ""                                     # e.g. "name@example.com"
-LINKS = {                                      # shown as buttons on the About page; empty ones are hidden
-    "GitHub": "",                              # e.g. "https://github.com/your-username"
-    "LinkedIn": "",                            # e.g. "https://www.linkedin.com/in/your-name"
-    "Google Scholar": "",
+
+LINKS = {                                      
+    "GitHub": "https://github.com/Hossein-1991",                           
+    "Google Scholar": "https://scholar.google.com/citations?user=vBQ6mfkAAAAJ&hl=en",
 }
-REPO_URL = ""                                  # e.g. "https://github.com/your-username/from-luhn-to-llms"
+REPO_URL = "https://from-luhn-to-llms-ikfqvyumgwzbu8fvvm8gmc.streamlit.app/"            
