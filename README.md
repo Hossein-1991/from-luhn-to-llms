@@ -105,6 +105,6 @@ non-commercial research and educational purposes. The code is released under the
   title  = {From Luhn to LLMs: Text Summarization from 1958 to LLMs on a Single 16 GB GPU},
   year   = {2026},
   note   = {Course project, Natural Language Processing},
-  url    = {https://github.com/your-username/from-luhn-to-llms}
+  url    = {https://github.com/Hossein-1991/from-luhn-to-llms}
 }
 ```
