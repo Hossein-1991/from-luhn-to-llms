@@ -61,18 +61,6 @@ All 20 systems, all metrics, significance tests and every individual summary are
 └── assets/                 # figures for this README
 ```
 
-## Run the interactive report
-
-Locally:
-
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
-Online (free): push this repository to GitHub, sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub,
-choose **Create app**, select the repository and `streamlit_app.py`, and deploy.
-
 ## Reproduce the experiments
 
 Open the notebooks in Google Colab (*Runtime → Change runtime type → T4 GPU*) and run them in order:
