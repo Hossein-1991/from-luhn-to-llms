@@ -6,7 +6,7 @@ SUBTITLE = "Text summarization from 1958 to today, compared on three datasets on
 DATASETS = {
     "cnn_dailymail": dict(
         name="CNN/DailyMail", domain="News articles",
-        summary_style="3–4 bullet-point highlights written by the journalists",
+        summary_style="3–4 bullet-point highlights",
         who="Journalists at CNN and the Daily Mail",
         citation="Hermann et al. (2015); non-anonymized version by See et al. (2017)",
         license="Apache-2.0 (as stated on the dataset's Hugging Face card)",
