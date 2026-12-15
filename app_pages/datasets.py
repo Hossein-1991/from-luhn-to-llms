@@ -32,7 +32,8 @@ for ds, info in DATASETS.items():
     with left:
         st.markdown(f"""
 - **Domain:** {info['domain']}
-- **Summaries:** {info['summary_style']}, written by {info['who'][0].lower() + info['who'][1:]}
+- **Summaries:** {info['summary_style']}
+- **Written by:** {info['who']}
 - **Source:** {info['citation']} · [dataset card]({info['hf']})
 - **License:** {info['license']}
 
