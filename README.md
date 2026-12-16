@@ -67,7 +67,7 @@ from-luhn-to-llms/
 │   ├── examples.py           #   Example browser: any test text with every method's summary
 │   └── about.py              #   About: abstract, how to reproduce, citation, limitations, licenses, references
 ├── shared.py                 # names and colours used on several pages (datasets, methods, groups); no code
-├── config.py                 # your name, role, university and links, shown on Home and About
+├── config.py                 # name, role, university and links, shown on Home and About
 ├── .streamlit/config.toml    # the site's theme (light mode, colours)
 ├── requirements.txt          # Python packages that Streamlit Cloud installs
 ├── data/                     # all results the site reads (built by scripts/build_data.py)
