@@ -8,8 +8,6 @@ news, chats and US bills. Everything runs on a free Google Colab T4 GPU.
 
 **Interactive report:** https://from-luhn-to-llms-ikfqvyumgwzbu8fvvm8gmc.streamlit.app/
 
-![Best method of each group](assets/best_of_each_group.png)
-
 ## Research questions
 
 1. **What can you train and test on a single free 16 GB T4 GPU?** How far does each generation of
