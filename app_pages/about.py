@@ -11,8 +11,9 @@ st.markdown("  \n".join(x for x in [", ".join(x for x in [config.ROLE, config.AF
 links = {k: v for k, v in config.LINKS.items() if v}
 if config.REPO_URL:
     links = {"Code on GitHub": config.REPO_URL, **links}
-if config.EMAIL:
-    links["Email"] = f"mailto:{config.EMAIL}"
+email = getattr(config, "EMAIL", "")
+if email:
+    links["Email"] = f"mailto:{email}"
 if links:
     cols = st.columns(len(links))
     for col, (name, url) in zip(cols, links.items()):
