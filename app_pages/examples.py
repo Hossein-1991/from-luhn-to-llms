@@ -55,4 +55,4 @@ with right:
             st.markdown(data.md(r.summary))
 st.caption("Scores compare each summary with the human one (ROUGE, BERTScore) or with the source (NLI, on the "
            "first 100 texts; 50 for bills). Texts come from the datasets' test sets and keep their original "
-           "licenses; see the Datasets page.")
+           "licenses; see the About page.")

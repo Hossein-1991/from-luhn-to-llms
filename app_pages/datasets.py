@@ -35,7 +35,6 @@ for ds, info in DATASETS.items():
 - **Summaries:** {info['summary_style']}
 - **Written by:** {info['who']}
 - **Source:** {info['citation']} · [dataset card]({info['hf']})
-- **License:** {info['license']}
 
 {info['note']}
 """)
