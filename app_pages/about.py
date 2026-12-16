@@ -1,7 +1,47 @@
+"""About page: who made this, the abstract, how to reproduce the study, how to cite it, limitations,
+data licenses and references.
+
+Everything this page shows is made in this file. Your name, links and repository address come from
+config.py. It reads no data files.
+"""
 import streamlit as st
 
 import config
-from lib.content import DATASETS, REFERENCES, TITLE
+
+# Where each dataset comes from and its license (shown under "Data and licenses")
+DATA_SOURCES = [
+    "- **CNN/DailyMail:** Hermann et al. (2015); non-anonymized version by See et al. (2017). License: Apache-2.0 (as stated on the dataset's Hugging Face card). [Dataset card](https://huggingface.co/datasets/abisee/cnn_dailymail)",
+    "- **SAMSum:** Gliwa et al. (2019). License: CC BY-NC-ND 4.0, non-commercial research use. [Dataset card](https://huggingface.co/datasets/knkarthick/samsum)",
+    "- **BillSum:** Kornilova & Eidelman (2019). License: CC0-1.0 (as stated on the dataset's Hugging Face card). [Dataset card](https://huggingface.co/datasets/FiscalNote/billsum)",
+]
+
+# Shown under "References" at the bottom of the page
+REFERENCES = [
+    "Beltagy, I., Peters, M. E., & Cohan, A. (2020). Longformer: The Long-Document Transformer. arXiv:2004.05150.",
+    "Brin, S., & Page, L. (1998). The anatomy of a large-scale hypertextual web search engine. WWW.",
+    "Carbonell, J., & Goldstein, J. (1998). The use of MMR, diversity-based reranking for reordering documents and producing summaries. SIGIR.",
+    "Erkan, G., & Radev, D. R. (2004). LexRank: Graph-based lexical centrality as salience in text summarization. JAIR.",
+    "Fabbri, A. R., et al. (2021). SummEval: Re-evaluating summarization evaluation. TACL.",
+    "Gliwa, B., Mochol, I., Biesek, M., & Wawer, A. (2019). SAMSum Corpus: A human-annotated dialogue dataset for abstractive summarization. Workshop on New Frontiers in Summarization.",
+    "Gong, Y., & Liu, X. (2001). Generic text summarization using relevance measure and latent semantic analysis. SIGIR.",
+    "Haghighi, A., & Vanderwende, L. (2009). Exploring content models for multi-document summarization. NAACL.",
+    "Hermann, K. M., et al. (2015). Teaching machines to read and comprehend. NeurIPS.",
+    "Kornilova, A., & Eidelman, V. (2019). BillSum: A corpus for automatic summarization of US legislation. Workshop on New Frontiers in Summarization.",
+    "Laban, P., Schnabel, T., Bennett, P. N., & Hearst, M. A. (2022). SummaC: Re-visiting NLI-based models for inconsistency detection in summarization. TACL.",
+    "Lewis, M., et al. (2020). BART: Denoising sequence-to-sequence pre-training for natural language generation, translation, and comprehension. ACL.",
+    "Lin, C.-Y. (2004). ROUGE: A package for automatic evaluation of summaries. Text Summarization Branches Out.",
+    "Liu, Y., & Lapata, M. (2019). Text summarization with pretrained encoders. EMNLP.",
+    "Luhn, H. P. (1958). The automatic creation of literature abstracts. IBM Journal of Research and Development.",
+    "Mihalcea, R., & Tarau, P. (2004). TextRank: Bringing order into texts. EMNLP.",
+    "Nallapati, R., Zhai, F., & Zhou, B. (2017). SummaRuNNer: A recurrent neural network based sequence model for extractive summarization of documents. AAAI.",
+    "Nenkova, A., & Vanderwende, L. (2005). The impact of frequency on summarization. Microsoft Research Technical Report.",
+    "Qwen Team (2024). Qwen2.5 technical report. arXiv:2412.15115.",
+    "Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. EMNLP.",
+    "Salton, G., & Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. Information Processing & Management.",
+    "See, A., Liu, P. J., & Manning, C. D. (2017). Get to the point: Summarization with pointer-generator networks. ACL.",
+    "Steinberger, J., & Ježek, K. (2004). Using latent semantic analysis in text summarization and summary evaluation. ISIM.",
+    "Zhang, T., et al. (2020). BERTScore: Evaluating text generation with BERT. ICLR.",
+]
 
 st.title("About and reproduce")
 
@@ -52,7 +92,7 @@ st.subheader("Cite this work")
 key = (config.AUTHOR.split()[-1].lower() if config.AUTHOR.split() else "author") + str(config.YEAR)
 st.code(f"""@misc{{{key}luhn2llms,
   author = {{{config.AUTHOR}}},
-  title  = {{{TITLE}: Text Summarization from 1958 to LLMs on a Single 16 GB GPU}},
+  title  = {{From Luhn to LLMs: Text Summarization from 1958 to LLMs on a Single 16 GB GPU}},
   year   = {{{config.YEAR}}},
   note   = {{{config.PROJECT_CONTEXT}{', ' + config.AFFILIATION if config.AFFILIATION else ''}}},
   url    = {{{config.REPO_URL or 'https://github.com/your-username/from-luhn-to-llms'}}}
@@ -70,8 +110,7 @@ st.markdown("""
 """)
 
 st.subheader("Data and licenses")
-st.markdown("\n".join(f"- **{d['name']}:** {d['citation']}. License: {d['license']}. [Dataset card]({d['hf']})"
-                      for d in DATASETS.values()))
+st.markdown("\n".join(DATA_SOURCES))
 st.markdown("Texts shown on this site come from these datasets' test sets and remain under their original "
             "licenses; they are shown for non-commercial research and educational purposes. The code is MIT-licensed.")
 

@@ -1,19 +1,151 @@
+"""Home page: what the project is, the research questions, the key findings and the best method of each group.
+
+Everything this page shows is made in this file, in this order:
+  1. Loading the data      data/results.csv, data/gpu_memory.csv
+  2. Calculations          which method is best in each group
+  3. Charts                the bar chart and the look shared by all charts
+  4. The page itself
+Your name and details come from config.py; names and colours shared by all pages come from shared.py.
+"""
+import os
+
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 import config
-from lib import charts, data
-from lib.content import DS_NAMES, SUBTITLE, TITLE
+from shared import DATASET_NAMES, ERA_TO_GROUP, GROUPS, METHOD_LABELS
 
-res = data.results()
-mem = data.table("gpu_memory.csv")
+# ---------------------------------------------------------------------------------------------------------------
+# 1. Loading the data
+# ---------------------------------------------------------------------------------------------------------------
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+ORACLE, REFERENCE = "Oracle (extractive)", "Reference (human)"
 
-st.title(TITLE)
-st.markdown(f"#### {SUBTITLE}")
+
+def label(method):
+    """The name shown on the site for a method."""
+    return METHOD_LABELS.get(method, method)
+
+
+def add_names(df):
+    """Add the method group, the shown name, the dataset name and the group order to a table of results."""
+    df = df.copy()
+    df["group"] = ["Upper bound" if m == ORACLE else ERA_TO_GROUP.get(e, e) for m, e in zip(df["method"], df["era"])]
+    df["label"] = df["method"].map(label)
+    df["dataset_name"] = df["dataset"].map(DATASET_NAMES)
+    df["group_rank"] = df["group"].map(list(GROUPS).index)
+    return df
+
+
+@st.cache_data
+def load_results():
+    """One row per dataset and method, with its average scores."""
+    return add_names(pd.read_csv(os.path.join(DATA, "results.csv")))
+
+
+@st.cache_data
+def load_table(name):
+    return pd.read_csv(os.path.join(DATA, name))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 2. Calculations
+# ---------------------------------------------------------------------------------------------------------------
+def real_methods(df):
+    """Rows of methods that compete (no oracle, no human reference)."""
+    return df[~df["method"].isin([ORACLE, REFERENCE])]
+
+
+def best_per_group(df, metric="ROUGE-1"):
+    """The best method of each group on each dataset (Random-k is left out)."""
+    d = real_methods(df)
+    d = d[d["method"] != "Random-k"]
+    idx = d.groupby(["dataset", "group"])[metric].idxmax()
+    return d.loc[idx].sort_values(["dataset", "group_rank"])
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 3. Charts
+# ---------------------------------------------------------------------------------------------------------------
+INK, INK_2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+
+
+def finish(chart, height=None):
+    """The look shared by every chart on the site: fonts, grey axes and grid, legend at the bottom."""
+    if height:
+        chart = chart.properties(height=height)
+    return (chart.properties(background="#ffffff")
+            .configure_view(stroke=None)
+            .configure_axis(labelColor=INK_2, titleColor=INK_2, gridColor=GRID, domainColor=AXIS,
+                            tickColor=AXIS, labelFont=FONT, titleFont=FONT, labelFontSize=12, titleFontSize=12,
+                            titleFontWeight="normal")
+            .configure_legend(labelColor=INK_2, titleColor=INK_2, labelFont=FONT, titleFont=FONT,
+                              labelFontSize=12, titleFontSize=12, titleFontWeight="normal", orient="bottom",
+                              direction="horizontal", columns=4, symbolSize=120, labelLimit=260)
+            .configure_title(font=FONT, color=INK, fontSize=14, fontWeight="normal", anchor="start"))
+
+
+def show(chart, extra=90):
+    """Show a chart at full width. Its height is passed explicitly (otherwise Streamlit may shrink it);
+    `extra` leaves room below the plot for the axis and the legend."""
+    h = chart.to_dict().get("height") if hasattr(chart, "to_dict") else None
+    if isinstance(h, (int, float)):
+        st.altair_chart(chart, width="stretch", height=int(h) + extra, theme=None)
+    else:
+        st.altair_chart(chart, width="stretch", theme=None)
+
+
+def group_colors(groups):
+    """Colour scale: each method group gets its colour from shared.py."""
+    present = [g for g in GROUPS if g in set(groups)]
+    return alt.Scale(domain=present, range=[GROUPS[g]["color"] for g in present])
+
+
+def method_bars(df, value_col, value_title, upper=None, label_col="label", fmt=".1f", tooltip_cols=(), rule=None,
+                sort_by="value"):
+    """Horizontal bars, one per method, sorted by value, colored by group; optional dashed reference rule:
+    `upper` labels it as the oracle, `rule=(value, text)` labels it freely."""
+    if upper is not None and rule is None:
+        rule = (upper, f"Oracle (upper bound for copying): {upper:.1f}")
+    d = df.rename(columns={value_col: "value"}).copy()
+    if sort_by == "group" and "group_rank" in d:
+        sort = d.sort_values(["group_rank", "value"], ascending=[True, False])[label_col].tolist()
+    else:
+        sort = d.sort_values("value", ascending=False)[label_col].tolist()
+    y = alt.Y(f"{label_col}:N", sort=sort, title=None, axis=alt.Axis(labelLimit=260, ticks=False, domain=False))
+    tips = [alt.Tooltip(f"{label_col}:N", title="Method"), alt.Tooltip("group:N", title="Group"),
+            alt.Tooltip("value:Q", title=value_title, format=fmt)] + [alt.Tooltip(c, format=".1f") for c in tooltip_cols]
+    vmax = max(d["value"].max(), rule[0] if rule else 0)
+    x = alt.X("value:Q", title=value_title, scale=alt.Scale(domain=[min(0, d["value"].min()), vmax * 1.12]),
+              axis=alt.Axis(grid=True, tickCount=6))
+    bars = alt.Chart(d).mark_bar(size=16, cornerRadiusEnd=4).encode(
+        y=y, x=x, color=alt.Color("group:N", scale=group_colors(d["group"]), title="Group"), tooltip=tips)
+    text = alt.Chart(d).mark_text(align="left", dx=4, color=INK, font=FONT, fontSize=12).encode(
+        y=y, x="value:Q", text=alt.Text("value:Q", format=fmt))
+    layers = [bars, text]
+    if rule is not None:
+        rule_df = pd.DataFrame({"value": [rule[0]], "text": [rule[1]]})
+        layers.append(alt.Chart(rule_df).mark_rule(color=INK_2, strokeDash=[4, 4], strokeWidth=1.5).encode(x="value:Q"))
+        layers.append(alt.Chart(rule_df).mark_text(align="right", baseline="bottom", dx=-4, dy=-4, color=INK_2,
+                                                   font=FONT, fontSize=11).encode(x="value:Q", y=alt.value(0), text="text:N"))
+    return finish(alt.layer(*layers), height=26 * len(d) + 30)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# 4. The page
+# ---------------------------------------------------------------------------------------------------------------
+res = load_results()
+mem = load_table("gpu_memory.csv")
+
+st.title("From Luhn to LLMs")
+st.markdown("#### Text summarization from 1958 to today, compared on three datasets on a single 16 GB GPU")
 byline = " · ".join(x for x in [config.AUTHOR, ", ".join(x for x in [config.ROLE, config.AFFILIATION] if x),
                                config.PROJECT_CONTEXT, str(config.YEAR)] if x)
 st.caption(byline)
 
-n_systems = data.real_methods(res)["method"].nunique()
+n_systems = real_methods(res)["method"].nunique()
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Systems compared", n_systems, help="Every method and model configuration, from 1958 to 2024")
 c2.metric("Datasets", 3, help="News, chats and US bills")
@@ -62,14 +194,14 @@ st.markdown("""
 st.subheader("The best method of each group")
 st.caption("ROUGE-1 on 500 test texts per dataset. The dashed line is the oracle: the best score any copying "
            "method could reach. Hover over a bar for details.")
-best = data.best_per_group(res)
-tabs = st.tabs(list(DS_NAMES.values()))
-for tab, (ds, name) in zip(tabs, DS_NAMES.items()):
+best = best_per_group(res)
+tabs = st.tabs(list(DATASET_NAMES.values()))
+for tab, (ds, name) in zip(tabs, DATASET_NAMES.items()):
     with tab:
         d = best[best.dataset == ds]
-        oracle = res[(res.dataset == ds) & (res.method == data.ORACLE)]["ROUGE-1"].iloc[0]
-        charts.show(charts.method_bars(d, "ROUGE-1", "ROUGE-1", upper=oracle, sort_by="group",
-                                       tooltip_cols=["ROUGE-2", "ROUGE-L", "BERTScore"]))
+        oracle = res[(res.dataset == ds) & (res.method == ORACLE)]["ROUGE-1"].iloc[0]
+        show(method_bars(d, "ROUGE-1", "ROUGE-1", upper=oracle, sort_by="group",
+                         tooltip_cols=["ROUGE-2", "ROUGE-L", "BERTScore"]))
 
 st.subheader("Explore")
 c1, c2, c3 = st.columns(3)

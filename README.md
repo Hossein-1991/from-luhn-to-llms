@@ -50,16 +50,74 @@ All 20 systems, all metrics, significance tests and every individual summary are
 
 ![ROUGE-1 by text length](assets/rouge1_by_length.png)
 
+## Code map
+
 ```
-├── streamlit_app.py        # the interactive report (entry point)
-├── app_pages/              # one file per page
-├── lib/                    # data loading, charts, text content
-├── config.py               # author details shown in the app (edit before publishing)
-├── data/                   # all results: summaries, per-text scores, tables (built by scripts/build_data.py)
-├── notebooks/              # the four Colab notebooks, with outputs
-├── scripts/build_data.py   # turns the notebooks' exported results into data/
-└── assets/                 # figures for this README
+from-luhn-to-llms/
+├── streamlit_app.py          # starts the site: the menu, i.e. which pages exist, their order, titles and icons
+├── app_pages/                # one file per page; each file holds ALL the code of its page
+│   ├── home.py               #   Home: research questions, key findings, best method of each group (bar chart)
+│   ├── datasets.py           #   Datasets: dataset descriptions, text-length histograms, an example chat
+│   ├── methods.py            #   Methods: what each of the 20 systems does, and why it is in the study
+│   ├── setup.py              #   Setup and evaluation: the 16 GB rule, settings, LLM prompts, metrics
+│   ├── leaderboard.py        #   Leaderboard: bar chart per metric, full score table, ROUGE vs BERTScore
+│   ├── long_texts.py         #   Long texts: LED vs BART, results by text length, training cost, GPU memory
+│   ├── faithfulness.py       #   Faithfulness: NLI fact-checker scores, two examples, LLM judge
+│   ├── compare.py            #   Compare two methods: paired bootstrap test, text-by-text scatter plot
+│   ├── examples.py           #   Example browser: any test text with every method's summary
+│   └── about.py              #   About: abstract, how to reproduce, citation, limitations, licenses, references
+├── shared.py                 # names and colours used on several pages (datasets, methods, groups); no code
+├── config.py                 # your name, role, university and links, shown on Home and About
+├── .streamlit/config.toml    # the site's theme (light mode, colours)
+├── requirements.txt          # Python packages that Streamlit Cloud installs
+├── data/                     # all results the site reads (built by scripts/build_data.py)
+├── scripts/build_data.py     # turns the notebooks' exported results into the files in data/
+├── notebooks/                # the four Colab notebooks, with their outputs
+└── assets/                   # the two figures shown in this README
 ```
+
+### Inside each page file
+
+Every file in `app_pages/` is complete on its own and follows the same order, from top to bottom:
+
+1. **Description:** what the page shows and which files in `data/` it reads.
+2. **Text:** longer text the page needs, for example the dataset descriptions in `datasets.py` or the method
+   descriptions in `methods.py`.
+3. **Loading the data:** functions that read files from `data/`. They are cached, so each file is read only once.
+4. **Calculations:** for example the best method of each group, or the paired bootstrap test.
+5. **Charts:** functions that build the page's Altair charts, plus `finish()` and `show()`, which give every
+   chart the same look. Pages with charts each have their own copy of these two, so to change the look of all
+   charts (for example the font), change it in each of those pages.
+6. **The page:** the Streamlit commands that put everything on screen, in the order you see it.
+
+To find the code behind something on the site, open that page's file and search for a few words of the text
+you see.
+
+### Which page reads which data file
+
+| File in `data/` | What it contains | Read by |
+|---|---|---|
+| `results.csv` | Average scores, one row per dataset and method | home, methods, leaderboard, faithfulness, compare |
+| `summaries.parquet` | Every summary of every method, with its scores (31,000 rows) | long_texts, faithfulness, compare, examples |
+| `texts.parquet` | The 1,500 test texts, their human summaries and word counts | datasets, faithfulness, examples |
+| `dataset_statistics.csv` | Dataset sizes and lengths | datasets |
+| `reading_check.csv` | How many texts each method had to cut | long_texts |
+| `length_tables.csv` | ROUGE-1 by text-length group | long_texts |
+| `training_logs.csv` | BART and LED training: loss per epoch, time, memory | long_texts |
+| `gpu_memory.csv` | Peak GPU memory of every notebook step | home, long_texts |
+| `llm_judge.csv` | Ratings by the Qwen2.5-7B judge | faithfulness |
+| `sentence_positions.csv` | Where in the text extractive methods pick sentences | not shown on the site |
+
+### Where to make common changes
+
+| To change… | Edit |
+|---|---|
+| The text, a table or a chart on one page | That page's file in `app_pages/` |
+| The name of a dataset or method, or the colour of a group, everywhere | `shared.py` |
+| Your name, role, university or links | `config.py` |
+| The order or titles of the pages in the menu | `streamlit_app.py` |
+| The site's colours and theme | `.streamlit/config.toml` |
+| Add a page | Create a file in `app_pages/` and add one `st.Page(...)` line to `streamlit_app.py` |
 
 ## Reproduce the experiments
 

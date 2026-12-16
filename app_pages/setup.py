@@ -1,7 +1,25 @@
+"""Setup and evaluation page: the 16 GB rule, reading limits, training settings, LLM prompts and metrics.
+
+Everything this page shows is made in this file: the text about each metric (below) and the tables
+(written directly in the page). It reads no data files.
+"""
 import pandas as pd
 import streamlit as st
 
-from lib.content import METRICS
+# What each metric measures (the same descriptions appear in the Leaderboard page's help)
+METRICS = {
+    "ROUGE-1": "Share of single words in common with the human summary (F1, with stemming). The standard metric.",
+    "ROUGE-2": "Share of word pairs in common with the human summary.",
+    "ROUGE-L": "Longest common word sequence with the human summary (ROUGE-Lsum, the usual variant for "
+               "multi-sentence summaries).",
+    "BERTScore": "Similarity of meaning to the human summary, using RoBERTa-large embeddings; rescaled so "
+                 "that about 0 means unrelated text. Gives credit for paraphrases that ROUGE misses.",
+    "NLI consistency": "A fact-checker model (bart-large-mnli) estimates, for each summary sentence, the "
+                       "probability that the source supports it (0–100). Measured on the first 100 texts "
+                       "(50 for bills).",
+    "novel bigrams %": "Share of the summary's word pairs that do not appear in the source: how much new "
+                       "wording it uses.",
+}
 
 st.title("Setup and evaluation")
 
