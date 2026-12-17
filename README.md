@@ -52,7 +52,7 @@ All 18 systems, all metrics, significance tests and every individual summary are
 
 ```
 from-luhn-to-llms/
-├── streamlit_app.py          # starts the site: the menu, i.e. which pages exist, their order, titles and icons
+├── streamlit_app.py          # starts the site: the menu (pages, order, titles, icons); re-reads data/ after updates
 ├── app_pages/                # one file per page; each file holds ALL the code of its page
 │   ├── home.py               #   Home: research questions, key findings, best method of each group (bar chart)
 │   ├── datasets.py           #   Datasets: dataset descriptions, text-length histograms, an example text and summary from each

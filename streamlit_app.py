@@ -2,10 +2,31 @@
 
 Run locally with:  streamlit run streamlit_app.py
 """
+import os
+
 import streamlit as st
 
 st.set_page_config(page_title="From Luhn to LLMs: text summarization", page_icon=":material/summarize:",
                    layout="wide")
+
+# Streamlit keeps the data the pages have read (st.cache_data) in memory for as long as the app runs, and does not
+# notice when the files in data/ are updated on GitHub. So when any data file changes, that memory is emptied and the
+# pages read the files again; otherwise new page code could run on old data.
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+
+
+@st.cache_resource
+def data_version_in_memory():
+    """Remembers, for the whole app, which version of the data files the cached data belongs to."""
+    return {"version": None}
+
+
+data_version = tuple(sorted((name, os.path.getmtime(os.path.join(DATA, name)), os.path.getsize(os.path.join(DATA, name)))
+                            for name in os.listdir(DATA)))
+in_memory = data_version_in_memory()
+if in_memory["version"] != data_version:
+    st.cache_data.clear()
+    in_memory["version"] = data_version
 
 pages = {
     "Overview": [
