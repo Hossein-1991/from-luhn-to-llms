@@ -79,8 +79,12 @@ with st.expander("The exact LLM prompts"):
 """)
 
 st.subheader("How summaries are scored")
-st.dataframe(pd.DataFrame(list(METRICS.items()), columns=["Metric", "What it measures"]), hide_index=True,
-             column_config={"What it measures": st.column_config.TextColumn(width="large")})
+metrics_table = pd.DataFrame(list(METRICS.items()), columns=["Metric", "What it measures"])
+# Every column is made as wide as its longest text (about 8 pixels per character), so nothing is cut off;
+# when the table is wider than the page, it gets a horizontal scroll bar.
+widths = {col: 8 * max([len(col)] + metrics_table[col].str.len().tolist()) + 24 for col in metrics_table.columns}
+st.dataframe(metrics_table, hide_index=True,
+             column_config={col: st.column_config.TextColumn(width=w) for col, w in widths.items()})
 st.markdown("""
 In addition, **Qwen2.5-7B acted as a judge** and rated 30 summaries per system and dataset from 1 to 5 on the
 four SummEval criteria (coherence, consistency, fluency, relevance). **Paired bootstrap tests** (10,000

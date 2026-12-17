@@ -207,6 +207,9 @@ table = d.sort_values(["group_rank", "ROUGE-1"], ascending=[True, False])[cols].
     columns={"label": "Method", "group": "Group", "novel bigrams %": "New word pairs (%)",
              "words": "Summary length (words)", "sec/text": "Seconds per text"})
 st.dataframe(table, hide_index=True, column_config={
+    # Method and Group are made as wide as their longest name (about 8 pixels per character), so no name is cut off
+    **{c: st.column_config.TextColumn(width=8 * max([len(c)] + table[c].str.len().tolist()) + 24)
+       for c in ["Method", "Group"]},
     **{c: st.column_config.NumberColumn(format="%.1f") for c in table.columns[2:-1]},
     "Seconds per text": st.column_config.NumberColumn(format="%.2f",
                                                       help="Measured on an NVIDIA L4; a T4 is slower")})
