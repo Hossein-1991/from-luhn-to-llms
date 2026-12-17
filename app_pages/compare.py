@@ -20,8 +20,7 @@ from shared import DATASET_NAMES, ERA_TO_GROUP, GROUPS, METHOD_LABELS
 # 1. Loading the data
 # ---------------------------------------------------------------------------------------------------------------
 # Metric shown on the page -> its column in data/summaries.parquet
-METRIC_COLS = {"ROUGE-1": "rouge1", "ROUGE-2": "rouge2", "ROUGE-L": "rougeLsum", "BERTScore": "bertscore",
-               "NLI consistency": "nli"}
+METRIC_COLS = {"ROUGE-1": "rouge1", "ROUGE-2": "rouge2", "ROUGE-L": "rougeLsum", "BERTScore": "bertscore"}
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 ORACLE, REFERENCE = "Oracle (extractive)", "Reference (human)"
@@ -158,8 +157,6 @@ elif bs["hi"] < 0:
 else:
     st.warning(f"**No real difference** on {metric}: the 95% interval [{bs['lo']:.2f}, {bs['hi']:.2f}] "
                f"includes 0, so the gap could be luck ({bs['n']} texts).")
-if metric == "NLI consistency":
-    st.caption("NLI consistency exists only for the first 100 texts (50 for bills), so the test uses those.")
 
 st.subheader("Text by text")
 st.caption("Each point is one test text. Points above the diagonal are texts where A scored higher.")

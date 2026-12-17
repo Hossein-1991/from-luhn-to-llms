@@ -115,12 +115,10 @@ with right:
         if m not in rows.index:
             continue
         r = rows.loc[m]
-        nli = "" if r.isna()["nli"] else f" · NLI {r.nli:.0f}"
         with st.container(border=True):
             st.markdown(f"**{label(m)}** · {r.group}")
-            st.caption(f"ROUGE-1 {r.rouge1:.1f} · ROUGE-L {r.rougeLsum:.1f} · BERTScore {r.bertscore:.1f}{nli} · "
+            st.caption(f"ROUGE-1 {r.rouge1:.1f} · ROUGE-L {r.rougeLsum:.1f} · BERTScore {r.bertscore:.1f} · "
                        f"{int(r.words)} words")
             st.markdown(md(r.summary))
-st.caption("Scores compare each summary with the human one (ROUGE, BERTScore) or with the source (NLI, on the "
-           "first 100 texts; 50 for bills). Texts come from the datasets' test sets and keep their original "
-           "licenses; see the About page.")
+st.caption("Scores compare each summary with the human one (ROUGE, BERTScore). Texts come from the datasets' "
+           "test sets and keep their original licenses; see the About page.")

@@ -192,10 +192,18 @@ def scatter(df, x_col, y_col, x_title, y_title, label_methods=()):
 st.title("Faithfulness: do the summaries make things up?")
 st.markdown("""
 A copying method cannot invent a fact: every sentence comes from the source. A model that writes its own
-sentences can. To measure this, a **fact-checker model** (bart-large-mnli, a natural-language-inference model)
-reads the source and estimates, for each summary sentence, the probability that the source supports it.
-The score is the average over the summary's sentences, from 0 to 100 (SummaC-style; the source is read in small
-windows, so no part of it is skipped).
+sentences can. ROUGE and BERTScore cannot see this, so a **fact-checker model** is used: bart-large-mnli, a
+*natural language inference* (NLI) model, which answers one question: *does this text support this sentence?*
+
+**How the score works:** each sentence of the summary is checked against the source, a few sentences at a
+time, and the part of the source that supports it best gives its score (the probability of "supported").
+The **NLI consistency** score is the average over the summary's sentences: **100 means every sentence is
+backed by the source**, a low score means the summary says things the source does not (SummaC-style).
+
+**Read it with care,** which is why it appears only on this page:
+- Copying methods score high almost by design, because they copy sentences.
+- Even human summaries score only 61–81, because people combine and rephrase information.
+- On **chats** the checker is unreliable: chat lines copied word for word get only 53–67 (see the example below).
 """)
 
 res = load_results()
@@ -246,8 +254,9 @@ with c2:
 st.subheader("An LLM as judge")
 judge = load_table("llm_judge.csv")
 st.markdown("""
-As a second opinion, **Qwen2.5-7B rated 30 summaries per system and dataset** from 1 (worst) to 5 (best) on the
-four SummEval criteria: coherence, consistency (is every fact supported?), fluency and relevance.
+As a second opinion, **Qwen2.5-7B rated summaries** from 1 (worst) to 5 (best) on the four SummEval criteria:
+coherence, consistency (is every fact supported?), fluency and relevance. It rated Lead-k, the Qwen summaries
+and the human summaries, 30 texts each per dataset.
 """)
 means = judge.groupby(["dataset", "method"])[["coherence", "consistency", "fluency", "relevance"]].mean().reset_index()
 means = means[means.dataset == ds].assign(Method=lambda x: x.method.map(label)).drop(columns=["dataset", "method"])

@@ -14,9 +14,9 @@ METRICS = {
                "multi-sentence summaries).",
     "BERTScore": "Similarity of meaning to the human summary, using RoBERTa-large embeddings; rescaled so "
                  "that about 0 means unrelated text. Gives credit for paraphrases that ROUGE misses.",
-    "NLI consistency": "A fact-checker model (bart-large-mnli) estimates, for each summary sentence, the "
-                       "probability that the source supports it (0–100). Measured on the first 100 texts "
-                       "(50 for bills).",
+    "NLI consistency": "A fact-checker model (bart-large-mnli) checks each summary sentence against the source; "
+                       "0–100, higher means better supported. Shown only on the Faithfulness page: it needs "
+                       "care and is unreliable on chats.",
     "novel bigrams %": "Share of the summary's word pairs that do not appear in the source: how much new "
                        "wording it uses.",
 }

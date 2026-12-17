@@ -28,9 +28,6 @@ METRICS = {
                "multi-sentence summaries).",
     "BERTScore": "Similarity of meaning to the human summary, using RoBERTa-large embeddings; rescaled so "
                  "that about 0 means unrelated text. Gives credit for paraphrases that ROUGE misses.",
-    "NLI consistency": "A fact-checker model (bart-large-mnli) estimates, for each summary sentence, the "
-                       "probability that the source supports it (0–100). Measured on the first 100 texts "
-                       "(50 for bills).",
 }
 
 
@@ -180,7 +177,7 @@ res = load_results()
 c1, c2, c3 = st.columns([2, 2, 3])
 ds = c1.segmented_control("Dataset", list(DATASET_NAMES), format_func=DATASET_NAMES.get, default="cnn_dailymail")
 ds = ds or "cnn_dailymail"
-metric = c2.selectbox("Metric", ["ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore", "NLI consistency"],
+metric = c2.selectbox("Metric", ["ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore"],
                       help="\n\n".join(f"**{k}:** {v}" for k, v in METRICS.items()))
 groups = c3.multiselect("Groups", [g for g in GROUPS if g not in ("Human reference", "Upper bound")],
                         default=[g for g in GROUPS if g not in ("Human reference", "Upper bound")])
@@ -189,20 +186,12 @@ d = res[(res.dataset == ds)]
 oracle = d[d.method == ORACLE][metric].iloc[0]
 shown = real_methods(d)
 shown = shown[shown.group.isin(groups)]
-if metric == "NLI consistency":
-    ref = d[d.method == REFERENCE][metric].iloc[0]
-    st.caption(f"NLI consistency of the human summaries themselves: {ref:.1f}. Copying methods score high "
-               "because they copy; see the Faithfulness page for why this metric needs care.")
-    upper = None
-else:
-    upper = oracle if metric in ("ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore") else None
 if len(shown):
-    show(method_bars(shown, metric, metric, upper=upper,
+    show(method_bars(shown, metric, metric, upper=oracle,
                      tooltip_cols=[m for m in ["ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore"] if m != metric]))
 
 st.subheader(f"All scores on {DATASET_NAMES[ds]}")
-cols = ["label", "group", "ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore", "NLI consistency", "novel bigrams %",
-        "words", "sec/text"]
+cols = ["label", "group", "ROUGE-1", "ROUGE-2", "ROUGE-L", "BERTScore", "novel bigrams %", "words", "sec/text"]
 table = d.sort_values(["group_rank", "ROUGE-1"], ascending=[True, False])[cols].rename(
     columns={"label": "Method", "group": "Group", "novel bigrams %": "New word pairs (%)",
              "words": "Summary length (words)", "sec/text": "Seconds per text"})
@@ -213,9 +202,11 @@ st.dataframe(table, hide_index=True, column_config={
     **{c: st.column_config.NumberColumn(format="%.1f") for c in table.columns[2:-1]},
     "Seconds per text": st.column_config.NumberColumn(format="%.2f",
                                                       help="Measured on an NVIDIA L4; a T4 is slower")})
-st.caption("NLI consistency is measured on the first 100 texts (50 for bills); the other scores on all 500. "
-           "The human reference has no ROUGE or BERTScore, because those compare a summary with it.")
-st.download_button("Download all results (CSV)", res.drop(columns=["group_rank"]).to_csv(index=False),
+st.caption("All scores are averages over the 500 test texts. The human reference has no ROUGE or BERTScore, "
+           "because those compare a summary with it. The fact-check score (NLI consistency) is on the "
+           "Faithfulness page, where its limits are explained.")
+st.download_button("Download all results (CSV)",
+                   res.drop(columns=["group_rank", "NLI consistency"]).to_csv(index=False),
                    file_name="summarization_results.csv", mime="text/csv")
 
 st.subheader("Do ROUGE and BERTScore agree?")
