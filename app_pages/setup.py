@@ -86,8 +86,16 @@ widths = {col: 8 * max([len(col)] + metrics_table[col].str.len().tolist()) + 24 
 st.dataframe(metrics_table, hide_index=True,
              column_config={col: st.column_config.TextColumn(width=w) for col, w in widths.items()})
 st.markdown("""
-In addition, **Qwen2.5-7B acted as a judge** and rated 30 summaries per system and dataset from 1 to 5 on the
-four SummEval criteria (coherence, consistency, fluency, relevance). **Paired bootstrap tests** (10,000
-resamples of the test texts) decide whether a difference between two methods is real or could be luck; try
-them on the *Compare two methods* page.
+Two more checks:
+
+- **An LLM as judge.** Qwen2.5-7B read the source text and a summary and gave the summary a mark from 1 to 5
+  on four questions from the SummEval benchmark: is it well organized (coherence), is every fact supported by
+  the text (consistency), is it grammatical (fluency), and does it keep the important points (relevance).
+  To save time it rated only Lead-k, the Qwen summaries and the human summaries, 30 texts each per dataset.
+  It gave almost every summary 4 or 5, so it could not tell the methods apart (see the *Faithfulness* page).
+- **Is a difference real, or luck?** A method that beats another on our 500 test texts might just have been
+  lucky with those particular texts. The paired bootstrap test checks this: it draws 500 texts at random from
+  the 500 (some twice, some not at all), compares the two methods on that new set, and repeats this 10,000
+  times. If the better method wins in at least 95% of the repeats (p < 0.05), the difference is called real.
+  Try it on the *Compare two methods* page.
 """)
