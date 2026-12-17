@@ -16,7 +16,8 @@ from shared import DATASET_NAMES, ERA_TO_GROUP, GROUPS, METHOD_LABELS
 # ---------------------------------------------------------------------------------------------------------------
 # 1. Text about each method
 # ---------------------------------------------------------------------------------------------------------------
-# Method name in the data files -> its year, type, idea, steps, why it is here, reference and notebook section.
+# Method name in the data files -> its year, type, idea, steps, why it is here, reference, notebook section
+# and, if it uses a model from Hugging Face, that model's name there (hf).
 # The name shown on the site comes from shared.py.
 METHODS = {
     "Lead-k": dict(
@@ -102,7 +103,8 @@ METHODS = {
              "Sentences longer than its 256-token limit are embedded in pieces and averaged, so no word is lost.",
              "Centroid = average vector; score = similarity to the centroid; select with MMR (0.8 / 0.2)."],
         why="Centrality based on meaning instead of word counts ('car' and 'vehicle' are similar).",
-        ref="Reimers & Gurevych (2019)"),
+        ref="Centroid-based summarization (Radev et al., 2004) with Sentence-BERT vectors (Reimers & Gurevych, 2019); selection with MMR (Carbonell & Goldstein, 1998)",
+        hf="sentence-transformers/all-MiniLM-L6-v2"),
     "Supervised extractive (BERTSum-style)": dict(
         year="2019", kind="extractive", where="Notebook 1, section 7",
         idea="Learn from human summaries which sentences to pick.",
@@ -113,14 +115,16 @@ METHODS = {
              "already chosen (trigram blocking)."],
         why="The bridge to modern methods: trained on data. On news it learned the lead bias by itself "
             "(63% of its picks are among the first three sentences).",
-        ref="Light version of BERTSum (Liu & Lapata, 2019)"),
+        ref="Trainable sentence classifier (Kupiec et al., 1995); oracle labels as in SummaRuNNer (Nallapati et al., 2017); trigram blocking as in BERTSum (Liu & Lapata, 2019)",
+        hf="sentence-transformers/all-MiniLM-L6-v2"),
     "BART-large-CNN, ready-made": dict(
         year="2020", kind="abstractive", where="Notebook 2, section 5",
         idea="Facebook's BART-large (406M parameters), fine-tuned on all 287,113 CNN/DailyMail articles.",
         how=["Encoder–decoder transformer that writes a new summary word by word (beam search, 4 beams).",
              "Reads at most 1,024 tokens (about 750 words); the rest of a longer text is cut."],
         why="A strong reference from the literature, used as-is on all three datasets.",
-        ref="Lewis et al. (2020)"),
+        ref="Lewis et al. (2020)",
+        hf="facebook/bart-large-cnn"),
     "BART-base, trained by us": dict(
         year="2020", kind="abstractive", where="Notebook 2, section 6",
         idea="BART-base (140M parameters) fine-tuned by us on each dataset.",
@@ -128,7 +132,8 @@ METHODS = {
              "BillSum 5,000 bills; 2–3 epochs, best epoch kept).",
              "Reads at most 1,024 tokens."],
         why="Half of the key experiment: identical to LED-base except for how much of the text it reads.",
-        ref="Lewis et al. (2020)"),
+        ref="Lewis et al. (2020)",
+        hf="facebook/bart-base"),
     "LED-base, trained by us": dict(
         year="2020", kind="abstractive", where="Notebook 2, section 6",
         idea="BART rebuilt for long documents: local attention lets it read 16,384 tokens.",
@@ -136,32 +141,37 @@ METHODS = {
              "Fine-tuned by us on the same texts as BART-base, with no text cut; fp16 and gradient "
              "checkpointing keep it on a 16 GB GPU."],
         why="Reads every text in full, so comparing it with BART-base shows what reading everything buys.",
-        ref="Beltagy, Peters & Cohan (2020), Longformer / LED"),
+        ref="Beltagy, Peters & Cohan (2020), Longformer / LED",
+        hf="allenai/led-base-16384"),
     "Qwen2.5-3B zero-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 5",
         idea="A 3-billion-parameter instruction-tuned LLM, asked to summarize with no training and no examples.",
         how=["fp16; greedy decoding; the prompt sets the summary length (60 words for news, 25 for chats, "
              "170 for bills).", "Reads up to 32,768 tokens, so every text is read in full."],
         why="Shows what a general-purpose LLM does without any task-specific training.",
-        ref="Qwen Team (2024), Qwen2.5"),
+        ref="Qwen Team (2024), Qwen2.5",
+        hf="Qwen/Qwen2.5-3B-Instruct"),
     "Qwen2.5-7B zero-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 6",
         idea="The 7-billion-parameter version, loaded in 4-bit so it fits a 16 GB GPU.",
         how=["Same prompts and settings as the 3B model."],
         why="Does a bigger model help?",
-        ref="Qwen Team (2024), Qwen2.5"),
+        ref="Qwen Team (2024), Qwen2.5; 4-bit NF4 loading (Dettmers et al., 2023)",
+        hf="Qwen/Qwen2.5-7B-Instruct"),
     "Qwen2.5-3B 2-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 5",
         idea="The 3B model with two solved example chats in the prompt.",
         how=["Only on SAMSum: news articles and bills are too long to add examples."],
         why="Do examples teach the model the expected summary style?",
-        ref="In-context learning (Brown et al., 2020)"),
+        ref="Qwen Team (2024), Qwen2.5; in-context learning (Brown et al., 2020)",
+        hf="Qwen/Qwen2.5-3B-Instruct"),
     "Qwen2.5-7B 2-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 6",
         idea="The 7B model with two solved example chats in the prompt.",
         how=["Only on SAMSum."],
         why="The best LLM configuration in this study.",
-        ref="In-context learning (Brown et al., 2020)"),
+        ref="Qwen Team (2024), Qwen2.5; in-context learning (Brown et al., 2020); 4-bit NF4 loading (Dettmers et al., 2023)",
+        hf="Qwen/Qwen2.5-7B-Instruct"),
 }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -237,7 +247,9 @@ for group in GROUPS:
                 st.markdown("**How it works**\n" + "\n".join(f"{i}. {step}" for i, step in enumerate(info["how"], 1)))
             if info["why"]:
                 st.markdown(f"**Why it is here:** {info['why']}")
-            st.caption(f"Reference: {info['ref']} · Code: {info['where']}")
+            # The Hugging Face page of the model the method uses, if it uses one
+            hf = f" · Hugging Face: [{info['hf']}](https://huggingface.co/{info['hf']})" if info.get("hf") else ""
+            st.caption(f"Reference: {info['ref']} · Code: {info['where']}{hf}")
 
 st.subheader("The shared idea behind graph-based methods")
 st.markdown("""
