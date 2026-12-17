@@ -106,17 +106,6 @@ you see.
 | `llm_judge.csv` | Ratings by the Qwen2.5-7B judge | faithfulness |
 | `sentence_positions.csv` | Where in the text extractive methods pick sentences | not shown on the site |
 
-### Where to make common changes
-
-| To change… | Edit |
-|---|---|
-| The text, a table or a chart on one page | That page's file in `app_pages/` |
-| The name of a dataset or method, or the colour of a group, everywhere | `shared.py` |
-| Your name, role, university or links | `config.py` |
-| The order or titles of the pages in the menu | `streamlit_app.py` |
-| The site's colours and theme | `.streamlit/config.toml` |
-| Add a page | Create a file in `app_pages/` and add one `st.Page(...)` line to `streamlit_app.py` |
-
 ## Reproduce the experiments
 
 Open the notebooks in Google Colab (*Runtime → Change runtime type → T4 GPU*) and run them in order:
