@@ -161,14 +161,17 @@ METHODS = {
     "Qwen2.5-3B 2-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 5",
         idea="The 3B model with two solved example chats in the prompt.",
-        how=["Only on SAMSum: news articles and bills are too long to add examples."],
+        how=["Before the real chat, the prompt shows two solved examples: short chats (30–120 words) from the "
+             "SAMSum training set with their human summaries, the same two for every test chat.",
+             "The model is not trained on them; it only sees them in the prompt.",
+             "Only on SAMSum: news articles and bills are too long to add examples."],
         why="Do examples teach the model the expected summary style?",
         ref="Qwen Team (2024), Qwen2.5; in-context learning (Brown et al., 2020)",
         hf="Qwen/Qwen2.5-3B-Instruct"),
     "Qwen2.5-7B 2-shot": dict(
         year="2024", kind="abstractive", where="Notebook 3, section 6",
         idea="The 7B model with two solved example chats in the prompt.",
-        how=["Only on SAMSum."],
+        how=["The same prompt and the same two example chats as the 3B model.", "Only on SAMSum."],
         why="The best LLM configuration in this study.",
         ref="Qwen Team (2024), Qwen2.5; in-context learning (Brown et al., 2020); 4-bit NF4 loading (Dettmers et al., 2023)",
         hf="Qwen/Qwen2.5-7B-Instruct"),
@@ -214,6 +217,14 @@ ways:
   sentence a score, and keep the best *k*. They can never invent a fact, but they also cannot rephrase.
 - **Abstractive** models **write** a new summary word by word, like a person would. They can paraphrase and
   combine information, but they can also get facts wrong.
+
+The abstractive models learn the task in one of three ways:
+
+| How the model learns the task | Models | Is the model itself changed? |
+|---|---|---|
+| **Fine-tuned by us:** trained on thousands of texts with their human summaries, a separate copy for each dataset | BART-base, LED-base | Yes |
+| **Ready-made:** already fine-tuned on news by Facebook, used as it comes on all three datasets | BART-large-CNN | No |
+| **Prompted (LLMs):** only given an instruction (zero-shot, all datasets), or an instruction plus two solved example chats (2-shot, SAMSum only) | Qwen2.5-3B, Qwen2.5-7B | No |
 
 The systems are grouped by idea, from the 1950s to 2024.
 """)

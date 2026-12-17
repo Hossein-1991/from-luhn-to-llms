@@ -31,7 +31,9 @@ no bf16 support. That rules out large models and full-precision 7B models, and s
 - **fp16** everywhere (T5-family models such as LongT5 and PEGASUS-X were left out, because they tend to break
   in fp16).
 - **Qwen2.5-7B loaded in 4-bit** (NF4 quantization); Qwen2.5-3B in fp16.
-- **LED trained with gradient checkpointing** and small batches with gradient accumulation (16 texts per update).
+- **LED trained in a memory-saving way:** it reads only 2 texts at a time (8 for short chats) but adjusts its
+  weights only after 16 texts, like BART-base (gradient accumulation), and it recalculates some intermediate
+  results instead of storing them (gradient checkpointing).
 - The runs themselves used an NVIDIA L4, but every step's peak GPU memory was recorded: the largest needed
   **8.4 GB**, so the whole study fits a T4 (see *Long texts* for the per-step table).
 """)
@@ -51,15 +53,20 @@ limits = pd.DataFrame([
 st.dataframe(limits, hide_index=True)
 
 st.subheader("Training and generation settings")
-st.dataframe(pd.DataFrame([
+settings = pd.DataFrame([
     ("Test texts", "500 random texts per dataset (seed 42), identical for every method"),
     ("Sentences picked by copying methods (k)", "3 for news, 2 for chats, 4 for bills (median sentences in the training bill summaries)"),
-    ("Fine-tuning data (BART-base and LED-base, identical)", "News: 5,000 articles, 2 epochs · Chats: all 14,686, 3 epochs · Bills: 5,000, 2 epochs"),
-    ("Fine-tuning settings", "lr 5e-5, linear schedule, 5% warm-up, 16 texts per update, best epoch by validation loss"),
+    ("Which models are trained", "Only BART-base and LED-base, one copy per dataset; BART-large-CNN and Qwen: no training"),
+    ("Fine-tuning data (BART-base and LED-base, same for both)", "News: 5,000 articles, 2 epochs · Chats: all 14,686, 3 epochs · Bills: 5,000, 2 epochs"),
+    ("Fine-tuning settings (BART-base and LED-base)", "lr 5e-5, linear schedule, 5% warm-up, 16 texts per update, best epoch by validation loss"),
     ("Generation (BART, LED)", "beam search, 4 beams, no repeated 3-grams, length settings per dataset"),
-    ("LLM prompts", "Instruction with a word limit: 60 words (news), 25 (chats), 170 (bills); greedy decoding"),
-    ("Few-shot examples", "Two solved training chats, SAMSum only (news and bills are too long)"),
-], columns=["Setting", "Value"]), hide_index=True, column_config={"Value": st.column_config.TextColumn(width="large")})
+    ("LLM prompts (Qwen)", "Instruction with a word limit: 60 words (news), 25 (chats), 170 (bills); greedy decoding"),
+    ("Few-shot examples (Qwen 2-shot)", "Two solved chats from the SAMSum training set, shown in the prompt; SAMSum only"),
+], columns=["Setting", "Value"])
+# Every column is made as wide as its longest text (about 8 pixels per character), so nothing is cut off
+widths = {col: 8 * max(len(col), int(settings[col].str.len().max())) + 24 for col in settings.columns}
+st.dataframe(settings, hide_index=True,
+             column_config={col: st.column_config.TextColumn(width=w) for col, w in widths.items()})
 
 with st.expander("The exact LLM prompts"):
     st.markdown("**System message:** You are an expert at writing concise, faithful summaries.")

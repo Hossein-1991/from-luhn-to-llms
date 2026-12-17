@@ -40,9 +40,11 @@ ROUGE-1 / BERTScore (rescaled) on 500 random test texts per dataset. The oracle 
 | BART-large-CNN (ready-made) | abstractive, reads 1,024 tokens | **43.8 / 30.0** | 34.0 / 29.5 | 41.2 / 12.7 |
 | BART-base (fine-tuned by us) | abstractive, reads 1,024 tokens | 40.9 / 29.3 | **50.3 / 54.9** | 47.1 / 31.0 |
 | LED-base (fine-tuned by us) | abstractive, reads 16,384 tokens | 40.4 / 29.7 | 49.4 / 53.6 | **48.4 / 34.4** |
-| Qwen2.5-7B, zero-shot | LLM | 37.0 / 25.5 | 40.2 / 46.1 | 42.6 / 26.4 |
-| Qwen2.5-7B, 2-shot | LLM | – | 43.8 / 47.8 | – |
+| Qwen2.5-7B, zero-shot | LLM, prompt only | 37.0 / 25.5 | 40.2 / 46.1 | 42.6 / 26.4 |
+| Qwen2.5-7B, 2-shot | LLM, prompt only | – | 43.8 / 47.8 | – |
 | *Oracle (upper bound for copying)* | | *56.8 / 42.0* | *46.5 / 35.4* | *63.0 / 30.0* |
+
+**Which models are trained.** Only BART-base and LED-base are fine-tuned by us, a separate copy on each dataset. BART-large-CNN is used ready-made (Facebook fine-tuned it on news). The Qwen LLMs are never trained: they only get a prompt, either an instruction (zero-shot, all datasets) or an instruction plus two solved example chats from the SAMSum training set (2-shot, SAMSum only).
 
 All 18 systems, all metrics, significance tests and every individual summary are in the interactive report.
 
