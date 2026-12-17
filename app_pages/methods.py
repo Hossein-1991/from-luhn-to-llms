@@ -232,8 +232,11 @@ timeline = pd.DataFrame([{"Year": METHODS[m]["year"], "Method": label(m), "Group
                          for m, g in zip(methods.method, methods.group)])
 timeline["sort"] = pd.to_numeric(timeline["Year"], errors="coerce").fillna(0)
 st.subheader("At a glance")
+# The Idea column is made as wide as its longest text (about 8 pixels per character), so no idea is cut off;
+# when the table is wider than the page, it gets a horizontal scroll bar.
+idea_width = 8 * int(timeline["Idea"].str.len().max()) + 24
 st.dataframe(timeline.sort_values(["sort", "Method"]).drop(columns="sort"), hide_index=True,
-             column_config={"Idea": st.column_config.TextColumn(width="large")})
+             column_config={"Idea": st.column_config.TextColumn(width=idea_width)})
 
 for group in GROUPS:
     in_group = methods[methods.group == group]["method"].tolist()
