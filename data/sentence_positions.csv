@@ -9,8 +9,6 @@ cnn_dailymail,LSA,29.53333333333333,37.81311049571706
 cnn_dailymail,TF-IDF,27.666666666666668,36.45777953822903
 cnn_dailymail,LexRank,20.933333333333334,40.2550012436834
 cnn_dailymail,TextRank (sumy),25.866666666666667,35.37113671084116
-cnn_dailymail,TextRank (ours),22.133333333333333,37.854036183257136
-cnn_dailymail,TextRank + MMR (ours),21.8,38.41748259013639
 cnn_dailymail,SBERT centroid,21.4,40.06062941263048
 cnn_dailymail,Supervised extractive (BERTSum-style),62.8,9.974123217569424
 samsum,Lead-k,100.0,7.74073447532818
@@ -23,8 +21,6 @@ samsum,LSA,38.4,46.83154325420645
 samsum,TF-IDF,39.3,46.68817541999634
 samsum,LexRank,49.2,40.23002636884922
 samsum,TextRank (sumy),43.8,45.39913108782898
-samsum,TextRank (ours),39.5,51.03542057340909
-samsum,TextRank + MMR (ours),45.1,43.69424186501618
 samsum,SBERT centroid,42.6,47.27084834829887
 samsum,Supervised extractive (BERTSum-style),62.9,32.8605568485185
 billsum,Lead-k,75.25,6.317621681160214
@@ -37,7 +33,5 @@ billsum,LSA,9.1,51.022935676169
 billsum,TF-IDF,9.15,49.62661588132617
 billsum,LexRank,10.85,48.45168739695767
 billsum,TextRank (sumy),8.05,50.33065402099767
-billsum,TextRank (ours),13.4,45.75562864606131
-billsum,TextRank + MMR (ours),12.85,46.59077346283927
 billsum,SBERT centroid,8.35,49.14231205663191
 billsum,Supervised extractive (BERTSum-style),39.403136064744565,34.62843351896721

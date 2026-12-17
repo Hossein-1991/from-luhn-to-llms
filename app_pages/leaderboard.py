@@ -173,7 +173,7 @@ def scatter(df, x_col, y_col, x_title, y_title, label_methods=()):
 # 5. The page
 # ---------------------------------------------------------------------------------------------------------------
 st.title("Leaderboard")
-st.markdown("All 20 systems on all three datasets. Choose a dataset and a metric; hover over a bar for the "
+st.markdown("All 18 systems on all three datasets. Choose a dataset and a metric; hover over a bar for the "
             "other scores.")
 
 res = load_results()

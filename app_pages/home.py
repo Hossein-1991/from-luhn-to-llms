@@ -154,7 +154,7 @@ c4.metric("Peak GPU memory", f"{mem['peak_gb'].max():.1f} GB", help="The largest
 
 st.markdown("""
 Automatic summarization has come a long way, from counting repeated words (Luhn, 1958) to large language
-models. This project compares **20 systems from every era** on three very different kinds of text
+models. This project compares **18 systems from every era** on three very different kinds of text
 (**news, chats and laws**) under one practical constraint: **everything must run on a single 16 GB T4 GPU**,
 the free tier of Google Colab.
 

@@ -1,4 +1,4 @@
-"""Methods page: what each of the 20 systems does, and why it is in the study.
+"""Methods page: what each of the 18 systems does, and why it is in the study.
 
 Everything this page shows is made in this file, in this order:
   1. Text about each method
@@ -95,20 +95,6 @@ METHODS = {
              "PageRank; pick the top k."],
         why="The most widely used graph method.",
         ref="Mihalcea & Tarau (2004)"),
-    "TextRank (ours)": dict(
-        year="2004", kind="extractive", where="Notebook 1, section 6",
-        idea="TextRank written from scratch in about 15 lines of NumPy.",
-        how=["TF-IDF vectors of length 1, so X·Xᵀ gives every pairwise cosine similarity at once.",
-             "No self-votes (diagonal = 0); PageRank by power iteration until changes < 1e-8."],
-        why="Shows the algorithm itself. It ties the library's LexRank on news (difference 0.0, p = 0.49).",
-        ref="Mihalcea & Tarau (2004); Brin & Page (1998)"),
-    "TextRank + MMR (ours)": dict(
-        year="1998", kind="extractive", where="Notebook 1, section 6",
-        idea="Central sentences often say the same thing twice; penalize repetition.",
-        how=["Pick sentences one by one with value = 0.7 × importance − 0.3 × similarity to the most "
-             "similar sentence already chosen (Maximal Marginal Relevance)."],
-        why="Balances importance and novelty. Gains are real on news (+1.5 ROUGE-L) and bills (+2.3).",
-        ref="Carbonell & Goldstein (1998)"),
     "SBERT centroid": dict(
         year="2019", kind="extractive", where="Notebook 1, section 7",
         idea="Pick the sentences whose meaning is closest to the meaning of the whole text.",

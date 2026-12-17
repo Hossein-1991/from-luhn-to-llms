@@ -61,7 +61,7 @@ if links:
 
 st.subheader("Abstract")
 st.markdown("""
-This project compares 20 text summarization systems, from Luhn's word-frequency method (1958) through
+This project compares 18 text summarization systems, from Luhn's word-frequency method (1958) through
 graph-based ranking, Sentence-BERT and a supervised BERTSum-style extractor to fine-tuned transformers (BART,
 LED) and instruction-tuned LLMs (Qwen2.5 3B and 7B), on three benchmarks of very different texts: news
 (CNN/DailyMail), chats (SAMSum) and US bills (BillSum). Every system ran on a 16 GB GPU and, apart from BART, read
@@ -83,6 +83,8 @@ repository's `notebooks/` folder; run them in order, with the same settings:
 | `2_LED_and_BART.ipynb` | BART-large-CNN, fine-tuning of BART-base and LED-base | 5–7 h |
 | `3_Qwen_LLMs_and_final_comparison.ipynb` | Qwen2.5 3B/7B, LLM judge, comparison of all notebooks | about 3 h |
 | `4_export_results.ipynb` | Packs all results from Google Drive into one zip | minutes |
+
+Notebook 1 also runs two versions of TextRank that were written for this project. They are left out of the comparison, which includes only established methods.
 
 Results are saved to Google Drive after every step, so a disconnected session resumes where it stopped.
 To rebuild this site's data from your own run: `python scripts/build_data.py path/to/summarization_project_v4`.

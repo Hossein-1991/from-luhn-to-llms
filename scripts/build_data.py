@@ -19,6 +19,9 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else "summarization_project_v4"
 RES = os.path.join(SRC, "n500_seed42")
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 DATASETS = ["cnn_dailymail", "samsum", "billsum"]
+# Methods the notebooks ran that are left out of the comparison: two TextRank versions written for this project
+# instead of taken from a library. The site compares only established methods.
+EXCLUDED = {"TextRank (ours)", "TextRank + MMR (ours)"}
 
 
 def n_words(text):
@@ -52,6 +55,8 @@ for ds in DATASETS:
     for mfile in sorted(glob.glob(os.path.join(RES, "metrics", ds, "*.json"))):
         m = json.load(open(mfile))
         method = m["method"]
+        if method in EXCLUDED:
+            continue
         pfile = os.path.join(RES, "preds", ds, os.path.basename(mfile))
         preds = json.load(open(pfile))["preds"] if os.path.exists(pfile) else refs   # the reference has no pred file
         n = len(m["rouge1"])
@@ -67,9 +72,11 @@ for col in ["rouge1", "rouge2", "rougeL", "rougeLsum", "bertscore", "nli", "nove
 write(summaries, "summaries.parquet")
 
 # 3. Tables -----------------------------------------------------------------------------------------
-write(pd.read_csv(os.path.join(RES, "results_all_notebooks.csv")), "results.csv")
+results = pd.read_csv(os.path.join(RES, "results_all_notebooks.csv"))
+write(results[~results["method"].isin(EXCLUDED)], "results.csv")
 write(pd.read_csv(os.path.join(RES, "dataset_statistics.csv")), "dataset_statistics.csv")
-write(pd.read_csv(os.path.join(RES, "sentence_positions_notebook1.csv")), "sentence_positions.csv")
+positions = pd.read_csv(os.path.join(RES, "sentence_positions_notebook1.csv"))
+write(positions[~positions["method"].isin(EXCLUDED)], "sentence_positions.csv")
 judge = sorted(glob.glob(os.path.join(RES, "llm_judge_*.csv")))
 if judge:
     write(pd.read_csv(judge[-1]), "llm_judge.csv")

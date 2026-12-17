@@ -2,7 +2,7 @@
 
 **Text summarization from 1958 to today, compared on three datasets on a single 16 GB GPU.**
 
-20 summarization systems, from Luhn's word-frequency method (1958) to fine-tuned transformers and
+18 summarization systems, from Luhn's word-frequency method (1958) to fine-tuned transformers and
 instruction-tuned LLMs, evaluated on the same 1,500 test texts from three very different domains:
 news, chats and US bills. Everything runs on a free Google Colab T4 GPU.
 
@@ -35,7 +35,7 @@ ROUGE-1 / BERTScore (rescaled) on 500 random test texts per dataset. The oracle 
 | Method | Type | CNN/DailyMail | SAMSum | BillSum |
 |---|---|---|---|---|
 | Lead-k | extractive baseline | 40.3 / 24.8 | 28.4 / 21.3 | 37.6 / 3.0 |
-| TextRank + MMR (ours) | extractive, graph | 36.8 / 22.1 | 24.8 / 17.2 | 41.6 / 6.8 |
+| LexRank | extractive, graph | 35.2 / 20.1 | 25.1 / 17.0 | 41.5 / 6.5 |
 | Supervised extractor (BERTSum-style) | extractive, trained | 40.2 / 25.5 | 34.4 / 27.6 | 45.0 / 11.0 |
 | BART-large-CNN (ready-made) | abstractive, reads 1,024 tokens | **43.8 / 30.0** | 34.0 / 29.5 | 41.2 / 12.7 |
 | BART-base (fine-tuned by us) | abstractive, reads 1,024 tokens | 40.9 / 29.3 | **50.3 / 54.9** | 47.1 / 31.0 |
@@ -44,7 +44,7 @@ ROUGE-1 / BERTScore (rescaled) on 500 random test texts per dataset. The oracle 
 | Qwen2.5-7B, 2-shot | LLM | – | 43.8 / 47.8 | – |
 | *Oracle (upper bound for copying)* | | *56.8 / 42.0* | *46.5 / 35.4* | *63.0 / 30.0* |
 
-All 20 systems, all metrics, significance tests and every individual summary are in the interactive report.
+All 18 systems, all metrics, significance tests and every individual summary are in the interactive report.
 
 ![ROUGE-1 by text length](assets/rouge1_by_length.png)
 
@@ -56,7 +56,7 @@ from-luhn-to-llms/
 ├── app_pages/                # one file per page; each file holds ALL the code of its page
 │   ├── home.py               #   Home: research questions, key findings, best method of each group (bar chart)
 │   ├── datasets.py           #   Datasets: dataset descriptions, text-length histograms, an example text and summary from each
-│   ├── methods.py            #   Methods: what each of the 20 systems does, and why it is in the study
+│   ├── methods.py            #   Methods: what each of the 18 systems does, and why it is in the study
 │   ├── setup.py              #   Setup and evaluation: the 16 GB rule, settings, LLM prompts, metrics
 │   ├── leaderboard.py        #   Leaderboard: bar chart per metric, full score table, ROUGE vs BERTScore
 │   ├── long_texts.py         #   Long texts: LED vs BART, results by text length, training cost, GPU memory
@@ -116,6 +116,8 @@ Open the notebooks in Google Colab (*Runtime → Change runtime type → T4 GPU*
 | `2_LED_and_BART.ipynb` | BART-large-CNN; fine-tuning of BART-base and LED-base | 5–7 h |
 | `3_Qwen_LLMs_and_final_comparison.ipynb` | Qwen2.5 3B/7B, LLM judge, comparison of everything | about 3 h |
 | `4_export_results.ipynb` | Packs all results from Google Drive into one zip | minutes |
+
+Notebook 1 also runs two versions of TextRank that were written for this project. They are left out of the comparison, which includes only established methods.
 
 Results are saved to Google Drive after every step, so a disconnected session continues where it stopped.
 To rebuild the report's data from your own run, unzip the export and run
