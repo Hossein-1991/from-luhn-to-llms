@@ -1,4 +1,4 @@
-"""Datasets page: the three datasets, how long their texts are, and an example chat.
+"""Datasets page: the three datasets, how long their texts are, and an example text and summary from each.
 
 Everything this page shows is made in this file, in this order:
   1. Text about each dataset
@@ -30,6 +30,7 @@ DATASETS = {
         hf="https://huggingface.co/datasets/abisee/cnn_dailymail",
         note="News is written as an 'inverted pyramid': the key facts come first. Most highlight words also "
              "appear in the article, so copying methods can do well.",
+        example_id=21, example_label="Article",  # the text shown under "What the summaries look like"
     ),
     "samsum": dict(
         domain="Messenger-style chats",
@@ -39,6 +40,7 @@ DATASETS = {
         hf="https://huggingface.co/datasets/knkarthick/samsum",
         note="Chats are written in the first person ('I'll bring cookies'), summaries in the third person "
              "('Amanda will bring cookies'), so a good summary must be rewritten, not copied.",
+        example_id=0, example_label="Chat",
     ),
     "billsum": dict(
         domain="US Congressional bills",
@@ -48,6 +50,7 @@ DATASETS = {
         hf="https://huggingface.co/datasets/FiscalNote/billsum",
         note="Bills are long (up to about 3,000 words here) and start with titles and findings; what the "
              "bill actually does is spread across the whole text.",
+        example_id=95, example_label="Bill",
     ),
 }
 
@@ -169,12 +172,17 @@ for ds, info in DATASETS.items():
         show(histogram(words, "text length (words)"))
 
 st.subheader("What the summaries look like")
-st.caption("A short chat from the SAMSum test set, with its human summary. Browse all 1,500 texts on the "
-           "Example browser page.")
-example = txt[(txt.dataset == "samsum") & (txt.text_id == 0)].iloc[0]
-c1, c2 = st.columns(2)
-c1.markdown("**Chat**")
-with c1.container(border=True):
-    show_plain(example["doc"])
-c2.markdown("**Human summary**")
-c2.info(md(example["ref"]))
+st.caption("One text from each test set, with the summary a person wrote for it. Long texts scroll inside "
+           "their box. Browse all 1,500 texts on the Example browser page.")
+tabs = st.tabs([DATASET_NAMES[ds] for ds in DATASETS])
+for tab, (ds, info) in zip(tabs, DATASETS.items()):
+    example = txt[(txt.dataset == ds) & (txt.text_id == info["example_id"])].iloc[0]
+    with tab:
+        c1, c2 = st.columns(2)
+        c1.markdown(f"**{info['example_label']}** ({example['doc_words']:,} words)")
+        # Short texts are shown in full; long ones get a box of fixed height that scrolls
+        with c1.container(border=True, height=400 if example["doc_words"] > 200 else "content"):
+            show_plain(example["doc"])
+        c2.markdown(f"**Human summary** ({example['ref_words']:,} words)")
+        # Some CNN highlights contain non-breaking spaces, which would wrap one highlight onto two lines
+        c2.info(md(example["ref"].replace("\xa0", " ")))

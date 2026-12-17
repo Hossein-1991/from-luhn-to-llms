@@ -55,7 +55,7 @@ from-luhn-to-llms/
 ├── streamlit_app.py          # starts the site: the menu, i.e. which pages exist, their order, titles and icons
 ├── app_pages/                # one file per page; each file holds ALL the code of its page
 │   ├── home.py               #   Home: research questions, key findings, best method of each group (bar chart)
-│   ├── datasets.py           #   Datasets: dataset descriptions, text-length histograms, an example chat
+│   ├── datasets.py           #   Datasets: dataset descriptions, text-length histograms, an example text and summary from each
 │   ├── methods.py            #   Methods: what each of the 20 systems does, and why it is in the study
 │   ├── setup.py              #   Setup and evaluation: the 16 GB rule, settings, LLM prompts, metrics
 │   ├── leaderboard.py        #   Leaderboard: bar chart per metric, full score table, ROUGE vs BERTScore
